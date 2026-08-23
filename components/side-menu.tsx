@@ -1,28 +1,52 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-const groups = [
-  { label: "Nouveauté", items: [["Voir les nouveautés", "/nouveautes"]] },
-  { label: "La collection", items: [["Tablettes", "/collection/tablettes"], ["Cookies", "/collection/cookies"]] },
-  { label: "Bean to bar", items: [["Découvrir le processus", "/bean-to-bar"]] },
-  { label: "Notre histoire", items: [["La maison APG", "/notre-histoire"]] },
-];
+const groups=[
+ {label:"Nouveauté",items:[["Voir les nouveautés","/nouveautes"]]},
+ {label:"La collection",items:[["Tablettes","/collection/tablettes"],["Cookies","/collection/cookies"]]},
+ {label:"Bean to bar",items:[["Découvrir le processus","/bean-to-bar"]]},
+ {label:"Notre histoire",items:[["La maison APG","/notre-histoire"]]},
+] as const;
+type HeaderMode="logo-only"|"full-menu";
 
-export function SideMenu() {
-  const [active, setActive] = useState<number | null>(null);
-  const [overFullscreen,setOverFullscreen]=useState(false);
-  const [searchOpen,setSearchOpen]=useState(false);
-  useEffect(()=>{const update=()=>{const x=innerWidth>=768?280:Math.round(innerWidth/2);const y=Math.round(innerHeight*.45);const element=document.elementFromPoint(x,y);setOverFullscreen(Boolean(element?.closest(".campaign,.full-page-image,.collection-hero,.editorial-page-image")))};update();addEventListener("scroll",update,{passive:true});addEventListener("resize",update);return()=>{removeEventListener("scroll",update);removeEventListener("resize",update)}},[]);
-  return <aside className={`side-menu unified-menu menu-fixed menu-visible ${overFullscreen?"over-fullscreen":""}`} aria-label="Navigation principale">
-    <Link href="/" className="side-logo" aria-label="Retour à la page d’accueil"><Image src="/images/apg-logo-black.png" alt="APG Cacao Févier" width={1536} height={1024} priority/></Link>
-    <nav>{groups.map((group,index)=><div className={`menu-group ${active===index?"is-open":""}`} key={group.label}>
-      {group.items.length===1?<Link className="direct-menu-link" href={group.items[0][1]}>{group.label}</Link>:<button type="button" onClick={()=>setActive(active===index?null:index)} aria-expanded={active===index}><span>{group.label}</span></button>}
-      {group.items.length>1&&<div className="submenu">{group.items.map(([label,href])=><Link key={label} href={href}>{label}</Link>)}</div>}
+export function SideMenu(){
+ const [active,setActive]=useState<number|null>(null);
+ const [mode,setMode]=useState<HeaderMode>("full-menu");
+ const [searchOpen,setSearchOpen]=useState(false);
+ const [mobileOpen,setMobileOpen]=useState(false);
+ const triggerRef=useRef<HTMLButtonElement>(null);
+ const closeRef=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  const sections=Array.from(document.querySelectorAll<HTMLElement>("[data-header-mode]"));
+  if(!sections.length)return;
+  const applyMode=(section:HTMLElement)=>{const next:HeaderMode=section.dataset.headerMode==="logo-only"?"logo-only":"full-menu";setMode(next);window.dispatchEvent(new CustomEvent("apg-header-mode",{detail:next}))};
+  const observer=new IntersectionObserver(entries=>{const centered=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(centered)applyMode(centered.target as HTMLElement)},{rootMargin:"-48% 0px -48% 0px",threshold:0});
+  sections.forEach(section=>observer.observe(section));
+  const initial=sections.find(section=>{const rect=section.getBoundingClientRect();return rect.top<=innerHeight/2&&rect.bottom>=innerHeight/2});if(initial)applyMode(initial);
+  return()=>observer.disconnect();
+ },[]);
+ useEffect(()=>{
+  if(!mobileOpen)return;
+  const previous=document.body.style.overflow;document.body.style.overflow="hidden";closeRef.current?.focus();
+  const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape")setMobileOpen(false)};addEventListener("keydown",onKey);
+  return()=>{document.body.style.overflow=previous;removeEventListener("keydown",onKey);triggerRef.current?.focus()}
+ },[mobileOpen]);
+ const closeMobile=()=>setMobileOpen(false);
+ return <aside className={`side-menu unified-menu menu-fixed menu-visible header-${mode} ${mobileOpen?"mobile-open":""}`} aria-label="Navigation principale">
+  <Link href="/" className="side-logo" aria-label="Retour à la page d’accueil"><Image src="/images/apg-logo-black.png" alt="APG Cacao Févier" width={1536} height={1024} priority/></Link>
+  <button ref={triggerRef} type="button" className="mobile-menu-trigger" onClick={()=>setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-navigation"><span>Menu</span><Menu size={17}/></button>
+  <div id="mobile-navigation" className="navigation-panel" onMouseDown={event=>{if(event.target===event.currentTarget)closeMobile()}}>
+   <div className="navigation-inner">
+    <button ref={closeRef} type="button" className="mobile-menu-close" onClick={closeMobile} aria-label="Fermer le menu"><X size={20}/></button>
+    <nav>{groups.map((group,index)=><div className={`menu-group ${active===index?"is-open":""}`} style={{"--menu-index":index} as React.CSSProperties} key={group.label}>
+     {group.items.length===1?<Link className="direct-menu-link" href={group.items[0][1]} onClick={closeMobile}>{group.label}</Link>:<><button type="button" onClick={()=>setActive(active===index?null:index)} aria-expanded={active===index}><span>{group.label}</span></button><div className="submenu">{group.items.map(([label,href])=><Link key={label} href={href} onClick={closeMobile}>{label}</Link>)}</div></>}
     </div>)}</nav>
-    <div className={`menu-search ${searchOpen?"is-open":""}`}><button type="button" onClick={()=>setSearchOpen(!searchOpen)} aria-expanded={searchOpen}><span>Rechercher</span><Search size={11}/></button><form action="/recherche"><input name="q" placeholder="Votre recherche" aria-label="Rechercher sur tout le site" autoComplete="off"/><button type="submit">Valider</button></form></div>
+    <div className={`menu-search ${searchOpen?"is-open":""}`} style={{"--menu-index":groups.length} as React.CSSProperties}><button type="button" onClick={()=>setSearchOpen(!searchOpen)} aria-expanded={searchOpen}><span>Rechercher</span><Search size={11}/></button><form action="/recherche"><input name="q" placeholder="Votre recherche" aria-label="Rechercher sur tout le site" autoComplete="off"/><button type="submit">Valider</button></form></div>
     <div className="side-meta"><span>Chocolatier</span><span>Le Havre · France</span></div>
-  </aside>
+   </div>
+  </div>
+ </aside>
 }
