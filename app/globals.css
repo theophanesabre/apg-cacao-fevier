@@ -126,6 +126,9 @@ html,body{overflow-x:hidden}
 .public-coming-soon-copy{text-align:center;text-shadow:0 1px 14px #0003}
 .public-coming-soon-copy h1{margin:0;font:400 clamp(1.2rem,2.2vw,2rem)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em}
 .public-coming-soon-copy p{margin:20px 0 0;font-size:clamp(.65rem,.9vw,.82rem);letter-spacing:.19em}
+.public-private-access{position:absolute;right:clamp(22px,4vw,48px);top:clamp(28px,4vw,52px);z-index:2;border-bottom:1px solid currentColor;color:#17130f;font-size:9px;font-weight:400;letter-spacing:.12em;line-height:1.8;text-transform:uppercase;transition:opacity .25s ease}
+.public-private-access:hover{opacity:.55}
+.public-private-access:focus-visible{outline:2px solid #ff4d00;outline-offset:4px}
 .private-access-page{position:relative;display:grid;min-height:100svh;place-items:start;isolation:isolate;overflow:hidden;background:#cdb28d;padding:clamp(34px,6vh,58px) clamp(28px,5vw,72px)}
 .private-access-backdrop{position:absolute;inset:0;z-index:-2}
 .private-access-backdrop::after{position:absolute;inset:0;background:#1f160c1f;content:""}
@@ -149,4 +152,4 @@ html,body{overflow-x:hidden}
 .preview-mode{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:14px;background:#111;color:#fff;padding:9px 10px 9px 13px;box-shadow:0 8px 24px #0003;font-size:8px;letter-spacing:.09em;text-transform:uppercase}
 .preview-mode form{margin:0}.preview-mode button{border:0;background:#fff;color:#111;padding:8px 10px;font:inherit;text-transform:uppercase;cursor:pointer}
 .private-access-page~.floating-cart,.private-access-page~.cart-backdrop,.private-access-page~.cart-drawer{display:none!important}
-@media(max-width:767px){.public-coming-soon>img:first-child,.private-access-backdrop>img:first-child{object-position:49% center}.public-coming-soon-logo{width:112px!important}.private-access-page{place-items:start;padding:28px 22px}.private-access-backdrop-copy{display:none}.private-access-card{width:min(100%,330px);margin:0;padding:0}.private-access-logo{width:58%;max-width:190px;margin-bottom:18px}.private-access-intro{margin-bottom:22px}.preview-mode{right:10px;bottom:10px}}
+@media(max-width:767px){.public-coming-soon>img:first-child,.private-access-backdrop>img:first-child{object-position:49% center}.public-coming-soon-logo{width:112px!important}.public-private-access{right:22px;top:29px;font-size:8px}.private-access-page{place-items:start;padding:28px 22px}.private-access-backdrop-copy{display:none}.private-access-card{width:min(100%,330px);margin:0;padding:0}.private-access-logo{width:58%;max-width:190px;margin-bottom:18px}.private-access-intro{margin-bottom:22px}.preview-mode{right:10px;bottom:10px}}

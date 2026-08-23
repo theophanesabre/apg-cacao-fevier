@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Coming Soon | APG Cacao Févier",
@@ -23,6 +24,9 @@ export default function ComingSoonPage() {
         <h1>COMING SOON</h1>
         <p>01.01.2027</p>
       </div>
+      <Link className="public-private-access" href="/acces-prive">
+        Accès privé
+      </Link>
     </main>
   );
 }
