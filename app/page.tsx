@@ -12,12 +12,7 @@ const moments=[
  {src:"/images/universe-fridge.jpg",alt:"HAVREFLARN fleur de sel APG",label:"HAVREFLARN fleur de sel"},
 ];
 
-function FullImage({src,alt,children,light=false,position="center"}:{src:string;alt:string;children:React.ReactNode;light?:boolean;position?:string}){
- return <section data-header-mode="logo-only" className={`campaign ${light?"text-black":"text-white"}`}><Image src={src} alt={alt} fill className="object-cover" style={{objectPosition:position}} sizes="100vw"/><div className={`absolute inset-0 ${light?"bg-white/5":"bg-black/20"}`}/>{children}</section>
-}
-
 export default function Home(){return <main id="top"><div className="site-body home-shell"><SideMenu/><div className="article-flow">
- <FullImage src="/images/apg-flag.png" alt="Drapeau de la maison APG Cacao Févier" position="center"><></></FullImage>
  <ComingSoon/>
  <section id="collection" data-header-mode="full-menu" className="home-products"><Reveal className="home-products-head"><h2>La collection</h2><a href="/collection/tablettes" className="section-discover">Découvrir</a></Reveal><div className="home-products-grid">{products.slice(0,4).map((product,index)=><ProductCard key={product.slug} product={product} index={index}/>)}</div></section>
  <section id="origine" data-header-mode="logo-only" className="full-page-image"><Image src="/images/cacao-sacks.webp" alt="Sacs de fèves de cacao classés par origine" fill className="object-cover" sizes="100vw"/></section>

@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Instagram, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { CartButton } from "@/components/cart";
 
 const groups=[
  {label:"Nouveauté",items:[["Voir les nouveautés","/nouveautes"]]},
@@ -35,14 +36,18 @@ export function SideMenu(){
   return()=>{document.body.style.overflow=previous;removeEventListener("keydown",onKey);triggerRef.current?.focus()}
  },[mobileOpen]);
  const closeMobile=()=>setMobileOpen(false);
- return <aside className={`side-menu unified-menu menu-fixed menu-visible header-${mode} ${mobileOpen?"mobile-open":""}`} aria-label="Navigation principale">
-  <Link href="/" className="side-logo" aria-label="Retour à la page d’accueil"><Image src="/images/apg-logo-black.png" alt="APG Cacao Févier" width={1536} height={1024} priority/></Link>
-  <button ref={triggerRef} type="button" className="mobile-menu-trigger" onClick={()=>setMobileOpen(true)} aria-label="Ouvrir le menu" aria-expanded={mobileOpen} aria-controls="mobile-navigation"><span>Menu</span><Menu size={17}/></button>
-  <div id="mobile-navigation" className="navigation-panel" onMouseDown={event=>{if(event.target===event.currentTarget)closeMobile()}}>
+ return <aside className={`side-menu unified-menu mobile-header menu-fixed menu-visible header-${mode} ${mobileOpen?"mobile-open":""}`} aria-label="Navigation principale">
+  <Link href="/" className="side-logo mobile-header__logo" aria-label="Retour à la page d’accueil"><Image src="/images/apg-logo-black.png" alt="APG Cacao Févier" width={1536} height={1024} priority/></Link>
+  <div className="mobile-header-actions mobile-header__actions">
+   <CartButton/>
+   {mobileOpen
+    ?<button ref={closeRef} type="button" className="mobile-menu-close mobile-header__menu" onClick={closeMobile} aria-label="Fermer le menu"><X size={20}/></button>
+    :<button ref={triggerRef} type="button" className="mobile-menu-trigger mobile-header__menu" onClick={()=>setMobileOpen(true)} aria-label="Ouvrir le menu" aria-expanded={false} aria-controls="mobile-navigation"><span>Menu</span><Menu size={17}/></button>}
+  </div>
+  <div id="mobile-navigation" className="navigation-panel" role={mobileOpen?"dialog":undefined} aria-modal={mobileOpen?true:undefined} aria-label="Menu principal">
    <div className="navigation-inner">
-    <button ref={closeRef} type="button" className="mobile-menu-close" onClick={closeMobile} aria-label="Fermer le menu"><X size={20}/></button>
     <nav>{groups.map((group,index)=><div className={`menu-group ${active===index?"is-open":""}`} style={{"--menu-index":index} as React.CSSProperties} key={group.label}>
-     {group.items.length===1?<Link className="direct-menu-link" href={group.items[0][1]} onClick={closeMobile}>{group.label}</Link>:<><button type="button" onClick={()=>setActive(active===index?null:index)} aria-expanded={active===index}><span>{group.label}</span></button><div className="submenu">{group.items.map(([label,href])=><Link key={label} href={href} onClick={closeMobile}>{label}</Link>)}</div></>}
+     {group.items.length===1?<Link className="direct-menu-link" href={group.items[0][1]} onClick={closeMobile}>{group.label}</Link>:<><button type="button" onClick={()=>setActive(active===index?null:index)} aria-expanded={active===index} aria-controls={`mobile-submenu-${index}`}><span>{group.label}</span><ChevronDown size={15} aria-hidden="true"/></button><div id={`mobile-submenu-${index}`} className="submenu">{group.items.map(([label,href])=><Link key={label} href={href} onClick={closeMobile}>{label}</Link>)}</div></>}
     </div>)}</nav>
     <div className={`menu-search ${searchOpen?"is-open":""}`} style={{"--menu-index":groups.length} as React.CSSProperties}><button type="button" onClick={()=>setSearchOpen(!searchOpen)} aria-expanded={searchOpen}><span>Rechercher</span><Search size={11}/></button><form action="/recherche"><input name="q" placeholder="Votre recherche" aria-label="Rechercher sur tout le site" autoComplete="off"/><button type="submit">Valider</button></form></div>
     <div className="side-meta"><a href="https://www.instagram.com/apg.cacaofevier" target="_blank" rel="noreferrer" aria-label="APG Cacao Févier sur Instagram"><Instagram size={12}/><span>Instagram</span></a><span>Le Havre · France</span></div>
