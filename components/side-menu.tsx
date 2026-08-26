@@ -8,8 +8,7 @@ import { CartButton } from "@/components/cart";
 const groups=[
  {label:"Nouveauté",items:[["Voir les nouveautés","/nouveautes"]]},
  {label:"La collection",items:[["Tablettes","/collection/tablettes"],["HAVREFLARN","/collection/havreflarn"]]},
- {label:"Bean to bar",items:[["Découvrir le processus","/bean-to-bar"]]},
- {label:"Notre histoire",items:[["La maison APG","/notre-histoire"]]},
+ {label:"La Maison",items:[["La naissance d’APG","/notre-histoire"],["Notre savoir-faire","/bean-to-bar"]]},
 ] as const;
 type HeaderMode="logo-only"|"full-menu";
 
@@ -40,6 +39,7 @@ export function SideMenu(){
   <Link href="/" className="side-logo mobile-header__logo" aria-label="Retour à la page d’accueil"><Image src="/images/apg-logo-black.png" alt="APG Cacao Févier" width={1536} height={1024} priority/></Link>
   <div className="mobile-header-actions mobile-header__actions">
    <CartButton/>
+   <Link href="/recherche" className="mobile-search-link" aria-label="Rechercher sur le site" onClick={closeMobile}><Search size={17}/></Link>
    {mobileOpen
     ?<button ref={closeRef} type="button" className="mobile-menu-close mobile-header__menu" onClick={closeMobile} aria-label="Fermer le menu"><X size={20}/></button>
     :<button ref={triggerRef} type="button" className="mobile-menu-trigger mobile-header__menu" onClick={()=>setMobileOpen(true)} aria-label="Ouvrir le menu" aria-expanded={false} aria-controls="mobile-navigation"><span>Menu</span><Menu size={17}/></button>}
