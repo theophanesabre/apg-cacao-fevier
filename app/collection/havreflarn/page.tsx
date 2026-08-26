@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function HavreflarnPage() {
   return <main id="top"><div className="site-body collection-shell"><SideMenu/><div className="article-flow havreflarn-page">
-    <header className="listing-heading"><div><p className="micro">La collection</p><h1>Les HAVREFLARN</h1></div><div className="listing-tools"><span>{cookies.length} articles</span><button>Trier par</button><button>Filtres</button></div></header>
+    <header className="listing-heading"><div><p className="micro">La collection</p><h1>Les HAVREFLARN</h1></div><div className="listing-tools"><span>{cookies.length} articles</span></div></header>
     <section className="tablet-square-grid havreflarn-product-grid">{cookies.map((cookie,index)=><article className="cookie-product" key={cookie.slug}><Link href={`/collection/havreflarn/${cookie.slug}`}><div className="cookie-product-image"><Image src={cookie.image} alt={cookie.name} fill className="object-cover" sizes="(min-width:700px) 210px, 50vw"/></div><div className="product-info"><span>0{index+1}</span><div><h3>{cookie.name}</h3><p>{cookie.detail}</p></div></div></Link><AddToCart slug={`cookie-${cookie.slug}`} name={cookie.name} detail={cookie.detail} label="Choisir cet HAVREFLARN"/></article>)}</section>
   </div></div></main>;
 }

@@ -1,6 +1,4 @@
 export const cookies=[
- {slug:"cafe",name:"HAVREFLARN café",detail:"Café & chocolat",image:"/images/universe-newspaper.jpg"},
- {slug:"noir",name:"HAVREFLARN noir",detail:"Chocolat noir",image:"/images/universe-fridge.jpg"},
- {slug:"lait",name:"HAVREFLARN au lait",detail:"Chocolat au lait",image:"/images/campaign-car.jpg"},
- {slug:"fleur-de-sel",name:"HAVREFLARN fleur de sel",detail:"Chocolat & sel marin",image:"/images/campaign-ocean.jpg"},
+ {slug:"noir",name:"HAVREFLARN chocolat noir",detail:"Avoine & chocolat noir",image:"/images/universe-fridge.jpg",notes:"L’avoine toastée prolonge naturellement les notes de granola et la douceur céréalière de la fève Jolomijix. Le chocolat noir révèle ensuite la noisette torréfiée et des agrumes vifs, avant une finale nette et croustillante."},
+ {slug:"lait",name:"HAVREFLARN chocolat au lait",detail:"Avoine & chocolat au lait",image:"/images/campaign-car.jpg",notes:"Les notes de granola, de noisette torréfiée et d’agrumes vifs de Jolomijix rencontrent l’avoine toastée. Le chocolat au lait apporte une rondeur crémeuse qui souligne la douceur céréalière du biscuit."},
 ] as const;
