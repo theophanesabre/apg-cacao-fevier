@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { products } from "@/data/products";
 
@@ -29,4 +29,17 @@ function FloatingCartButton(){const {count,setOpen}=useCart();const [logoOnly,se
 
 export function AddToCart({slug,name,detail,label="Choisir cette tablette"}:{slug:string;name:string;detail?:string;label?:string}){const {add}=useCart();const productDetail=detail||products.find(product=>product.slug===slug)?.detail||"Création APG";return <button type="button" className="add-to-cart" onClick={()=>add({slug,name,detail:productDetail})}>{label}</button>}
 
-function CartDrawer(){const {items,count,open,setOpen,change,remove}=useCart();return <><button type="button" aria-label="Fermer le panier" className={`cart-backdrop ${open?"is-open":""}`} onClick={()=>setOpen(false)}/><aside className={`cart-drawer ${open?"is-open":""}`} aria-hidden={!open} aria-label="Panier"><header><div><span className="micro">APG Cacao Févier</span><h2>Panier <small>{count}</small></h2></div><button type="button" onClick={()=>setOpen(false)} aria-label="Fermer"><X size={18}/></button></header>{items.length===0?<div className="cart-empty"><ShoppingBag size={22}/><p>Votre panier est vide.</p></div>:<div className="cart-items">{items.map((item,index)=><article key={item.slug}><span className="cart-index">0{index+1}</span><div><h3>{item.name}</h3><p className="cart-detail">{item.detail||"Tablette APG"}</p><div className="cart-quantity"><button type="button" onClick={()=>change(item.slug,-1)} aria-label="Retirer une unité"><Minus size={11}/></button><span>{item.quantity}</span><button type="button" onClick={()=>change(item.slug,1)} aria-label="Ajouter une unité"><Plus size={11}/></button></div></div><button type="button" className="cart-remove" onClick={()=>remove(item.slug)}>Retirer</button></article>)}</div>}<footer><button type="button" disabled>Paiement bientôt disponible</button><p>La commande sera prochainement sécurisée par Shopify.</p></footer></aside></>}
+function CartDrawer(){
+ const {items,count,open,setOpen,change,remove}=useCart();
+ const closeButtonRef=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  if(!open)return;
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  closeButtonRef.current?.focus();
+  const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false)};
+  document.addEventListener("keydown",onKeyDown);
+  return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener("keydown",onKeyDown)};
+ },[open,setOpen]);
+ return <><button type="button" aria-label="Fermer le panier" className={`cart-backdrop ${open?"is-open":""}`} onClick={()=>setOpen(false)}/><aside className={`cart-drawer ${open?"is-open":""}`} aria-hidden={!open} aria-label="Panier" role="dialog" aria-modal="true"><header><div><span className="micro">APG Cacao Févier</span><h2>Panier <small>{count}</small></h2></div><button ref={closeButtonRef} type="button" className="cart-close" onClick={()=>setOpen(false)} aria-label="Fermer le panier"><X size={24}/></button></header>{items.length===0?<div className="cart-empty"><ShoppingBag size={22}/><p>Votre panier est vide.</p></div>:<div className="cart-items">{items.map((item,index)=><article key={item.slug}><span className="cart-index">0{index+1}</span><div><h3>{item.name}</h3><p className="cart-detail">{item.detail||"Tablette APG"}</p><div className="cart-quantity"><button type="button" onClick={()=>change(item.slug,-1)} aria-label="Retirer une unité"><Minus size={11}/></button><span>{item.quantity}</span><button type="button" onClick={()=>change(item.slug,1)} aria-label="Ajouter une unité"><Plus size={11}/></button></div></div><button type="button" className="cart-remove" onClick={()=>remove(item.slug)}>Retirer</button></article>)}</div>}<footer><button type="button" disabled>Paiement bientôt disponible</button><p>La commande sera prochainement sécurisée par Shopify.</p></footer></aside></>;
+}
