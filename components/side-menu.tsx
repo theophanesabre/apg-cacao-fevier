@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { CartButton } from "@/components/cart";
 
 const groups=[
- {label:"Nouveauté",items:[["Voir les nouveautés","/nouveautes"]]},
  {label:"La collection",items:[["Tablettes","/collection/tablettes"],["HAVREFLARN","/collection/havreflarn"]]},
  {label:"La Maison",items:[["La naissance d’APG","/notre-histoire"],["Notre savoir-faire","/bean-to-bar"]]},
+ {label:"L’Univers",items:[["Voir la galerie","/univers"]]},
 ] as const;
 type HeaderMode="logo-only"|"full-menu";
 
